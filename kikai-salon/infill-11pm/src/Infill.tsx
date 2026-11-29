@@ -299,7 +299,7 @@ const DiaryScreen: React.FC<{f: number}> = ({f}) => {
         ))}
       </div>
       {/* the booking that came in at 11:04pm */}
-      <div style={{position: 'absolute', left: 230, right: 56, top: 300 + ROWH + 14, height: ROWH - 28, opacity: p, translate: `0 ${(1 - p) * -60}px`, borderRadius: 28, background: '#efe9fb', borderLeft: `12px solid ${C.sets}`, padding: '22px 30px', boxShadow: `0 ${18 * p}px 40px rgba(60,40,120,${0.18 * p})`, display: 'flex', flexDirection: 'column', gap: 6, color: C.sageInk}}>
+      <div style={{position: 'absolute', left: 230, right: 56, top: 300 + ROWH + 14, height: ROWH - 28, opacity: p, translate: `0 ${(1 - p) * -60}px`, borderRadius: 28, background: '#efe9fb', border: `3px solid ${C.sets}`, padding: '22px 30px', boxShadow: `0 ${18 * p}px 40px rgba(60,40,120,${0.18 * p})`, display: 'flex', flexDirection: 'column', gap: 6, color: C.sageInk}}>
         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
           <span style={{fontWeight: 800, fontSize: 40}}>Sophie · BIAB infill</span>
           <span style={{fontWeight: 800, fontSize: 24, color: '#fff', background: C.sets, padding: '6px 16px', borderRadius: 999}}>NEW</span>
