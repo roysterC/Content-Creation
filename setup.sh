@@ -16,6 +16,7 @@ echo "== shared film grain -> projects that use it"
 for d in kikai-salon/hands-full kikai-salon/hook-storyboards kikai-salon/free-consult kikai-salon/nails-dms; do cp --update=none kikai-salon/_shared/grain/grain*.png "$d/public/"; done
 echo "== Instagram voice profile -> where the ig-* skills read it"
 mkdir -p ~/.claude/instagram && cp kikai-salon/instagram/voice.md ~/.claude/instagram/voice.md
+cp kikai-salon/instagram/swipe.md ~/.claude/instagram/swipe.md 2>/dev/null || true
 echo "== python deps"
 python3 -m pip install -q --break-system-packages kokoro-onnx soundfile scipy numpy pillow 2>/dev/null || python3 -m pip install -q kokoro-onnx soundfile scipy numpy pillow
 echo "== checks"
