@@ -33,7 +33,8 @@ def main():
     only = set(sys.argv[1:])
     os.makedirs(OUT, exist_ok=True)
     timing = json.load(open(TIMING)) if os.path.exists(TIMING) else {}
-    timing.pop('_estimated', None)
+    for k in [k for k in timing if k.startswith('_')]:
+        timing.pop(k)
     for i, (cid, text) in enumerate(LINES):
         if only and cid not in only:
             continue

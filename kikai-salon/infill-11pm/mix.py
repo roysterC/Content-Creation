@@ -64,7 +64,7 @@ def env(n, a, d):
 def buzz(dur=0.45):
     t = t_(dur)
     s = np.sign(np.sin(2 * np.pi * 170 * t)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 9 * t)))
-    return filt(s, 'lowpass', 900) * env(len(t), 0.01, 0.08) * 0.25
+    return filt(s, 'lowpass', 900) * env(len(t), 0.01, 0.08) * 0.14
 
 
 def tap():

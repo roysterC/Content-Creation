@@ -3,9 +3,12 @@
     from elevenlabs_tts import say
     seconds = say("Right, nail techs!", "public/vo/v1.wav")
 
-The API key is never in the code or the environment: the session's network
-proxy adds it to requests for api.elevenlabs.io. Writes a mono 44.1 kHz WAV,
-trimmed of leading/trailing silence, and returns its length in seconds.
+The API key is never in the code or the repo. In the cloud environment the
+network proxy adds it to requests for api.elevenlabs.io. On a local machine,
+put the key in a file outside the repo, `~/.elevenlabs_key` (one line), and it
+is sent as the `xi-api-key` header; it is never printed or logged.
+Writes a mono 44.1 kHz WAV, trimmed of leading/trailing silence, and returns
+its length in seconds.
 """
 import io
 import json
@@ -31,6 +34,16 @@ def _ctx():
     return ssl.create_default_context(cafile=_CA) if os.path.exists(_CA) else ssl.create_default_context()
 
 
+def _key_header():
+    """Local fallback: the key from ~/.elevenlabs_key, if that file exists (cloud: the proxy adds it)."""
+    p = os.path.join(os.path.expanduser('~'), '.elevenlabs_key')
+    if os.path.exists(p):
+        k = open(p, encoding='utf-8-sig').read().strip()
+        if k:
+            return {'xi-api-key': k}
+    return {}
+
+
 def _trim(a, sr, thresh=0.008, pad=0.05):
     idx = np.where(np.abs(a) > thresh)[0]
     if len(idx) == 0:
@@ -52,7 +65,7 @@ def say(text, out_wav, voice=AXELL, model=MODEL, settings=None, previous=None, f
     req = urllib.request.Request(
         f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128',
         data=json.dumps(body).encode(),
-        headers={'Content-Type': 'application/json', 'Accept': 'audio/mpeg'},
+        headers={'Content-Type': 'application/json', 'Accept': 'audio/mpeg', **_key_header()},
     )
     with urllib.request.urlopen(req, context=_ctx(), timeout=120) as r:
         mp3 = r.read()
