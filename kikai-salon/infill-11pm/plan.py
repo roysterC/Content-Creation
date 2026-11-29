@@ -32,7 +32,7 @@ K['typeMobile'] = V['v3'] + round(n * 0.75)   # "and mobile in"
 K['booked'] = V['v3'] + n - 2                 # "done"
 
 # 3. No DM: the inbox, quiet
-K['inbox'] = K['booked'] + 10
+K['inbox'] = K['booked'] + 16
 V['v4'] = K['inbox'] + 4
 
 # 4. Your page, your name: zoom out to the whole page; the CTA tag appears

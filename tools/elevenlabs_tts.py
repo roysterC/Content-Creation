@@ -25,7 +25,7 @@ MODEL = 'eleven_multilingual_v2'
 SETTINGS = {'stability': 0.35, 'similarity_boost': 0.8, 'style': 0.6, 'use_speaker_boost': True}
 
 # Spoken spellings: v2 takes no phonemes, so say the brand the way it's pronounced (KEE-kye).
-SAY_AS = {'Kikai': 'Kee-kai', 'BIAB': 'B.I.A.B.', 'DMs': 'D.M.s'}
+SAY_AS = {'Kikai': 'Kee-kai', 'BIAB': 'Bye-ab', 'DMs': 'D.M.s'}
 
 _CA = '/root/.ccr/ca-bundle.crt'
 

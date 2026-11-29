@@ -39,32 +39,92 @@ if (!loaded) {
   for (const w of ['400', '500', '600', '700', '800']) loadFont({family: 'Inter', url: staticFile(`inter-${w}.woff2`), weight: w});
 }
 
-/* ─────────────── night: the bedside table ─────────────── */
-// The phone lies face down. When a booking lands its edge glows (frame 0 is already glowing, so frame 0 moves).
-const Night: React.FC<{f: number; glowAt: number; lampOff?: number}> = ({f, glowAt, lampOff}) => {
-  const g = ip(f - glowAt, [-2, 0, 10, 50], [0.85, 1, 0.75, 0.25]);
-  const buzz = f - glowAt >= 0 && f - glowAt < 14 ? Math.sin((f - glowAt) * 2.6) * 3 : 0;
-  const lamp = lampOff === undefined ? 1 : ip(f, [lampOff, lampOff + 3], [1, 0]);
+/* ─────────────── the phone: a current Pro-model iPhone (deep blue titanium) ─────────────── */
+// Front: titanium rail, thin black bezel, Dynamic Island, side buttons. The screen is a 1080x1920
+// canvas scaled once (never scale the children again). No Apple logo anywhere (trademark).
+const PW = 900; // phone width on the 1080 frame
+const BZ = 14; // black bezel
+const RAIL = 10; // titanium rail
+const SC = (PW - 2 * (BZ + RAIL)) / 1080;
+// The screen UI is laid out on a narrower virtual canvas (VW wide), so it reads bigger on the phone.
+const VW = 820;
+const VH = (VW * 1920) / 1080;
+const SH = 1920 * SC;
+const PH = SH + 2 * (BZ + RAIL);
+const TI = 'linear-gradient(135deg, #3b4a6b 0%, #1d263b 35%, #2c3854 60%, #141a29 100%)';
+
+const Phone: React.FC<{top?: number; children: React.ReactNode}> = ({top = 340, children}) => (
+  <div style={{position: 'absolute', left: (1080 - PW) / 2, top, width: PW, height: PH}}>
+    {/* side buttons: action + volume on the left, power + camera control on the right */}
+    {[
+      [-6, 260, 110],
+      [-6, 420, 170],
+      [-6, 620, 170],
+      [PW - 2, 470, 240],
+      [PW - 2, 980, 130],
+    ].map(([x, y, h], i) => (
+      <div key={i} style={{position: 'absolute', left: x, top: y, width: 8, height: h, borderRadius: 4, background: '#2a3550'}} />
+    ))}
+    <div style={{position: 'absolute', inset: 0, borderRadius: 132, background: TI, boxShadow: '0 50px 120px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.18)'}} />
+    <div style={{position: 'absolute', inset: RAIL, borderRadius: 122, background: '#000'}} />
+    <div style={{position: 'absolute', left: RAIL + BZ, top: RAIL + BZ, width: 1080 * SC, height: SH, borderRadius: 108, overflow: 'hidden', background: '#000'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: VW, height: VH, scale: String((1080 * SC) / VW), transformOrigin: '0 0'}}>{children}</div>
+      {/* Dynamic Island */}
+      <div style={{position: 'absolute', left: (1080 * SC) / 2 - 118, top: 26, width: 236, height: 70, borderRadius: 35, background: '#000'}} />
+      {/* glass sheen */}
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(125deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 30%)', pointerEvents: 'none'}} />
+    </div>
+  </div>
+);
+
+// Back, seen from above lying face down: square camera plateau top-left, three lenses, flash, LiDAR.
+const PhoneBack: React.FC<{glow: number; jitter: number}> = ({glow, jitter}) => {
+  const W = 500;
+  const H = 1046;
+  const lens = (x: number, y: number) => (
+    <div style={{position: 'absolute', left: x - 52, top: y - 52, width: 104, height: 104, borderRadius: 52, background: 'radial-gradient(circle at 40% 35%, #3d4660 0%, #0b0e16 55%, #05070b 100%)', boxShadow: '0 0 0 7px #1b2235, 0 0 0 9px #46557a, 0 6px 14px rgba(0,0,0,0.6)'}}>
+      <div style={{position: 'absolute', left: 30, top: 26, width: 18, height: 18, borderRadius: 9, background: 'rgba(150,170,255,0.35)'}} />
+    </div>
+  );
+  return (
+    <div style={{position: 'absolute', left: (1080 - W) / 2, top: 690, width: W, height: H, translate: `${jitter}px 0`}}>
+      {/* light from the face-down screen leaking out round the edges */}
+      <div style={{position: 'absolute', inset: -70, borderRadius: 150, background: `radial-gradient(closest-side, rgba(140,180,255,${0.9 * glow}) 60%, rgba(140,180,255,0) 100%)`, filter: 'blur(14px)'}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: 86, background: 'linear-gradient(160deg, #34415f 0%, #222c44 45%, #1a2236 100%)', boxShadow: `inset 0 0 0 6px #2f3b57, inset 0 0 0 8px rgba(255,255,255,0.12), 0 30px 60px rgba(0,0,0,0.6), 0 0 ${60 * glow}px rgba(150,190,255,${0.8 * glow})`}} />
+      {/* camera plateau */}
+      <div style={{position: 'absolute', left: 30, top: 30, width: 270, height: 280, borderRadius: 70, background: 'linear-gradient(150deg, #3e4c6d, #27314a)', boxShadow: 'inset 0 2px 0 rgba(255,255,255,0.15), 0 6px 18px rgba(0,0,0,0.45)'}}>
+        {lens(84, 82)}
+        {lens(84, 200)}
+        {lens(196, 141)}
+        <div style={{position: 'absolute', left: 188, top: 34, width: 34, height: 34, borderRadius: 17, background: 'radial-gradient(circle, #fff6d8, #c9b98a)'}} />
+        <div style={{position: 'absolute', left: 194, top: 222, width: 26, height: 26, borderRadius: 13, background: '#05070b'}} />
+      </div>
+    </div>
+  );
+};
+
+/* ─────────────── night: the bedside table, from above ─────────────── */
+// The phone lies face down. When a booking lands, light leaks round its edges and it buzzes
+// (frame 0 is already glowing, so frame 0 moves).
+const Night: React.FC<{f: number; glowAt: number}> = ({f, glowAt}) => {
+  const g = ip(f - glowAt, [-2, 0, 10, 50], [0.85, 1, 0.75, 0.3]);
+  const jitter = f - glowAt >= 0 && f - glowAt < 14 ? Math.sin((f - glowAt) * 2.6) * 4 : 0;
   const breathe = 1 + Math.sin(f / 40) * 0.006; // slow drift so the frame is never dead
   return (
-    <AbsoluteFill style={{background: `radial-gradient(120% 80% at 50% 78%, ${C.nightWarm} 0%, ${C.night} 70%)`, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: '#120d12', overflow: 'hidden'}}>
       <AbsoluteFill style={{scale: String(breathe)}}>
-        {/* bedside lamp: a warm pool that clicks off at the end */}
-        <div style={{position: 'absolute', left: -220, top: 620, width: 900, height: 900, borderRadius: 450, background: `radial-gradient(circle, rgba(255,170,80,${0.16 * lamp}) 0%, rgba(255,170,80,0) 65%)`}} />
-        {/* clock */}
-        <div style={{position: 'absolute', left: 120, top: 1010, fontFamily: '"Inter"', fontWeight: 600, fontSize: 96, letterSpacing: 6, color: C.amber, textShadow: `0 0 24px rgba(255,140,40,0.7)`, fontVariantNumeric: 'tabular-nums'}}>
+        {/* wood grain, very dark */}
+        <AbsoluteFill style={{background: 'repeating-linear-gradient(92deg, #1d151b 0px, #1d151b 38px, #22181f 40px, #1a1318 70px)'}} />
+        {/* bedside lamp: a warm pool from the top left */}
+        <div style={{position: 'absolute', left: -380, top: -200, width: 1300, height: 1300, borderRadius: 650, background: 'radial-gradient(circle, rgba(255,170,80,0.22) 0%, rgba(255,170,80,0) 62%)'}} />
+        {/* alarm clock, from above */}
+        <div style={{position: 'absolute', left: 90, top: 420, width: 300, height: 150, borderRadius: 26, background: '#17131a', boxShadow: '0 20px 40px rgba(0,0,0,0.6), inset 0 0 0 3px #2c252e', display: 'grid', placeItems: 'center', fontFamily: '"Inter"', fontWeight: 700, fontSize: 82, color: C.amber, letterSpacing: 4, textShadow: '0 0 22px rgba(255,140,40,0.75)', fontVariantNumeric: 'tabular-nums'}}>
           23:00
         </div>
-        {/* table top */}
-        <div style={{position: 'absolute', left: -40, right: -40, top: 1180, height: 760, background: 'linear-gradient(180deg, #2a2028 0%, #140f16 60%)', borderTop: '3px solid rgba(255,255,255,0.05)'}} />
-        {/* the phone, face down, lit from underneath */}
-        <div style={{position: 'absolute', left: 360, top: 1236, width: 420, height: 160, translate: `${buzz}px 0`}}>
-          <div style={{position: 'absolute', inset: -40, borderRadius: 80, background: `radial-gradient(closest-side, rgba(150,190,255,${0.85 * g}), rgba(150,190,255,0))`, filter: 'blur(6px)'}} />
-          <div style={{position: 'absolute', inset: 0, borderRadius: 34, background: 'linear-gradient(180deg, #2c2c33, #17171c)', boxShadow: `0 0 ${50 * g}px rgba(160,200,255,${g}), inset 0 2px 0 rgba(255,255,255,0.08)`}} />
-          <div style={{position: 'absolute', left: 38, top: 36, width: 64, height: 64, borderRadius: 20, background: '#0d0d10', boxShadow: 'inset 0 0 0 3px #26262c'}} />
-        </div>
-        {/* a mug, so it reads as a bedside table */}
-        <div style={{position: 'absolute', left: 120, top: 1180, width: 150, height: 170, borderRadius: '10px 10px 30px 30px', background: '#3a2f36', boxShadow: `0 0 0 0 rgba(0,0,0,0)`, opacity: 0.9}} />
+        {/* mug, from above */}
+        <div style={{position: 'absolute', left: 800, top: 450, width: 190, height: 190, borderRadius: 95, background: 'radial-gradient(circle, #2a1d14 0%, #2a1d14 55%, #d8d0c8 57%, #b9b0a8 100%)', boxShadow: '0 20px 40px rgba(0,0,0,0.6)'}} />
+        <PhoneBack glow={g} jitter={jitter} />
+        <AbsoluteFill style={{background: 'radial-gradient(130% 90% at 50% 55%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.65) 100%)'}} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -72,8 +132,8 @@ const Night: React.FC<{f: number; glowAt: number; lampOff?: number}> = ({f, glow
 
 /* ─────────────── the phone screen ─────────────── */
 const StatusBar: React.FC<{time: string; dark?: boolean}> = ({time, dark}) => (
-  <div style={{position: 'absolute', top: 34, left: 60, right: 60, display: 'flex', justifyContent: 'space-between', fontFamily: FONT, fontWeight: 600, fontSize: 30, color: dark ? '#fff' : C.ink}}>
-    <span>{time}</span>
+  <div style={{position: 'absolute', top: 44, left: 60, right: 80, display: 'flex', justifyContent: 'space-between', fontFamily: FONT, fontWeight: 600, fontSize: 30, color: dark ? '#fff' : C.ink}}>
+    <span style={{paddingLeft: 40}}>{time}</span>
     <span style={{width: 46, height: 22, border: `3px solid ${dark ? '#fff' : C.ink}`, borderRadius: 6, position: 'relative'}}>
       <span style={{position: 'absolute', inset: 2, right: 14, background: dark ? '#fff' : C.ink, borderRadius: 2}} />
     </span>
@@ -119,14 +179,14 @@ const BookingPage: React.FC<{f: number}> = ({f}) => {
     <AbsoluteFill style={{background: '#faf7f8'}}>
       <StatusBar time="23:04" />
       {/* the salon's page, in its own name and colour */}
-      <div style={{position: 'absolute', top: 96, left: 40, right: 40, height: 64, borderRadius: 32, background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontSize: 26, color: '#555'}}>
+      <div style={{position: 'absolute', top: 120, left: 40, right: 40, height: 64, borderRadius: 32, background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontSize: 26, color: '#555'}}>
         🔒 yournailsalon.getkikai.com
       </div>
-      <div style={{position: 'absolute', top: 380, left: 0, right: 0, height: 210, background: C.salon, color: '#fff', fontFamily: FONT, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingLeft: 60}}>
+      <div style={{position: 'absolute', top: 210, left: 0, right: 0, height: 210, background: C.salon, color: '#fff', fontFamily: FONT, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingLeft: 60}}>
         <div style={{fontWeight: 800, fontSize: 52}}>Your Nail Salon</div>
         <div style={{fontWeight: 500, fontSize: 28, opacity: 0.9}}>Book online · Example booking page</div>
       </div>
-      <div style={{position: 'absolute', top: 630, left: 48, right: 48, display: 'flex', flexDirection: 'column', gap: 18}}>
+      <div style={{position: 'absolute', top: 450, left: 48, right: 48, display: 'flex', flexDirection: 'column', gap: 18}}>
         {step === 0
           ? SERVICES.map(([name, dur, price], i) =>
               card(
@@ -194,9 +254,10 @@ const BookingPage: React.FC<{f: number}> = ({f}) => {
           </div>
         </AbsoluteFill>
       ) : null}
-      <Tap f={f} at={K.tapService} x={860} y={710} />
-      <Tap f={f} at={K.tapTime} x={540} y={810} />
-      <Tap f={f} at={K.booked - 4} x={540} y={1150} />
+      <Tap f={f} at={K.tapService} x={VW - 150} y={515} />
+      <Tap f={f} at={K.tapTime} x={VW / 2} y={625} />
+      <Tap f={f} at={K.booked - 4} x={VW / 2} y={960} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 150, textAlign: 'center', fontFamily: FONT, fontSize: 28, color: C.grey}}>No app or account needed · pay at the salon</div>
     </AbsoluteFill>
   );
 };
@@ -215,31 +276,49 @@ const QuietInbox: React.FC = () => (
   </AbsoluteFill>
 );
 
-/* ─────────────── 7am: the diary ─────────────── */
-const Morning: React.FC<{f: number}> = ({f}) => {
+/* ─────────────── 7am: the diary, on the phone ─────────────── */
+// Kikai's diary screen. The new booking drops into the 10:00 slot.
+const DiaryScreen: React.FC<{f: number}> = ({f}) => {
   const a = K.morning;
-  const p = ip(f, [a + 4, a + 18], [0, 1], OUT);
-  const sun = ip(f, [a, a + 40], [0.6, 1]);
+  const p = ip(f, [a + 6, a + 20], [0, 1], OUT);
+  const hours = ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00'];
+  const ROWH = 190;
   return (
-    <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(255,214,150,${sun}) 0%, #fff4e2 45%, #f7efe4 100%)`}}>
-      <div style={{position: 'absolute', top: 40, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 600, fontSize: 30, color: '#6b5b45'}}>07:00</div>
-      <div style={{position: 'absolute', left: 60, width: 780, top: 560 + (1 - p) * 300, opacity: p, borderRadius: 40, background: C.paper, boxShadow: '0 40px 90px rgba(80,50,10,0.25)', overflow: 'hidden', fontFamily: FONT}}>
-        <div style={{padding: '26px 36px', background: C.sagePale, color: C.sageInk, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-          <span style={{fontWeight: 800, fontSize: 32}}>Diary · Saturday</span>
-          <span style={{fontWeight: 600, fontSize: 24, opacity: 0.75}}>Kikai</span>
-        </div>
-        <div style={{padding: 36, display: 'flex', gap: 28}}>
-          <div style={{width: 10, borderRadius: 5, background: C.sets}} />
-          <div style={{flex: 1, display: 'flex', flexDirection: 'column', gap: 10, color: C.sageInk}}>
-            <div style={{fontWeight: 800, fontSize: 56, fontVariantNumeric: 'tabular-nums'}}>10:00am</div>
-            <div style={{fontWeight: 600, fontSize: 38}}>Sophie · BIAB infill</div>
-            <div style={{fontSize: 28, color: '#5b6143'}}>booked online at 11:04pm</div>
-            <div style={{fontSize: 22, color: C.grey, marginTop: 6}}>Example booking</div>
+    <AbsoluteFill style={{background: C.paper, fontFamily: FONT}}>
+      <StatusBar time="07:00" />
+      <div style={{position: 'absolute', top: 130, left: 0, right: 0, padding: '0 56px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', color: C.sageInk}}>
+        <span style={{fontWeight: 800, fontSize: 64}}>Saturday</span>
+        <span style={{fontWeight: 700, fontSize: 30, color: C.sageDeep}}>Kikai · Diary</span>
+      </div>
+      <div style={{position: 'absolute', top: 230, left: 56, fontSize: 26, color: C.grey}}>Example diary</div>
+      <div style={{position: 'absolute', top: 300, left: 0, right: 0}}>
+        {hours.map((h, i) => (
+          <div key={h} style={{height: ROWH, borderTop: `2px solid ${C.line}`, display: 'flex', padding: '18px 56px', color: '#8a8f78', fontSize: 30, fontWeight: 600, fontVariantNumeric: 'tabular-nums'}}>
+            {h}
           </div>
+        ))}
+      </div>
+      {/* the booking that came in at 11:04pm */}
+      <div style={{position: 'absolute', left: 230, right: 56, top: 300 + ROWH + 14, height: ROWH - 28, opacity: p, translate: `0 ${(1 - p) * -60}px`, borderRadius: 28, background: '#efe9fb', borderLeft: `12px solid ${C.sets}`, padding: '22px 30px', boxShadow: `0 ${18 * p}px 40px rgba(60,40,120,${0.18 * p})`, display: 'flex', flexDirection: 'column', gap: 6, color: C.sageInk}}>
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+          <span style={{fontWeight: 800, fontSize: 40}}>Sophie · BIAB infill</span>
+          <span style={{fontWeight: 800, fontSize: 24, color: '#fff', background: C.sets, padding: '6px 16px', borderRadius: 999}}>NEW</span>
         </div>
+        <span style={{fontSize: 30, color: '#5b6143'}}>10:00 · booked online at 11:04pm</span>
       </div>
     </AbsoluteFill>
   );
+};
+
+// Backgrounds behind the phone, so it reads as a phone in a room, not a flat screen
+const NightRoom: React.FC<{f: number}> = ({f}) => (
+  <AbsoluteFill style={{background: 'radial-gradient(90% 60% at 50% 45%, #1d2236 0%, #0b0d14 70%)'}}>
+    <div style={{position: 'absolute', left: -300, top: 1200, width: 900, height: 900, borderRadius: 450, background: 'radial-gradient(circle, rgba(255,170,80,0.18), rgba(255,170,80,0) 65%)', translate: `${Math.sin(f / 70) * 10}px 0`}} />
+  </AbsoluteFill>
+);
+const MorningRoom: React.FC<{f: number}> = ({f}) => {
+  const sun = ip(f, [K.morning, K.morning + 40], [0.5, 1]);
+  return <AbsoluteFill style={{background: `radial-gradient(120% 70% at 80% 0%, rgba(255,205,130,${sun}) 0%, #f6e6cf 45%, #e9d8c2 100%)`}} />;
 };
 
 /* ─────────────── cards + CTA ─────────────── */
@@ -247,7 +326,7 @@ const Card: React.FC<{f: number; at: number; until: number; dark?: boolean; chil
   if (f < at || f >= until) return null;
   const p = at <= 0 ? 1 : ip(f, [at, at + 6], [0, 1], OUT);
   return (
-    <div style={{position: 'absolute', top: 252, left: 60, right: 60, display: 'flex', justifyContent: 'center', opacity: p, translate: `0 ${(1 - p) * 14}px`}}>
+    <div style={{position: 'absolute', top: 236, left: 60, right: 60, display: 'flex', justifyContent: 'center', opacity: p, translate: `0 ${(1 - p) * 14}px`}}>
       <div style={{background: dark ? 'rgba(255,255,255,0.96)' : '#fff', color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 56, lineHeight: 1.16, textAlign: 'center', padding: '18px 30px', borderRadius: 22, boxShadow: '0 10px 30px rgba(0,0,0,0.25), 0 0 0 2px rgba(0,0,0,0.06)'}}>{children}</div>
     </div>
   );
@@ -294,7 +373,7 @@ export const Infill: React.FC = () => {
   // scene cross-fades (short, like a cut with a breath)
   const x = (at: number, d = 6) => ip(f, [at - d, at], [0, 1], EASE);
   const page = x(K.page);
-  const inbox = x(K.inbox);
+  const inbox = ip(f, [K.inbox, K.inbox + 4], [0, 1], EASE);
   const own = ip(f, [K.own - 4, K.own + 14], [0, 1], OUT); // zoom out to show the whole page
   const morning = x(K.morning, 8);
   const end = f >= K.end;
@@ -307,20 +386,28 @@ export const Infill: React.FC = () => {
         {f < K.page + 2 ? <Night f={f} glowAt={K.buzz} /> : null}
         {f >= K.page - 6 && f < K.morning + 2 ? (
           <AbsoluteFill style={{opacity: page}}>
-            {/* the booking page; during "your own page" it pulls back so the salon name and URL fill the frame */}
-            <AbsoluteFill style={{scale: String(1 - 0.12 * own), translate: `0 ${80 * own}px`, borderRadius: 40 * own, overflow: 'hidden', boxShadow: own ? '0 40px 90px rgba(0,0,0,0.5)' : undefined}}>
-              <BookingPage f={f >= K.own ? K.tapService + 20 : f} />
+            <NightRoom f={f} />
+            {/* the phone in hand at 11pm; during "your own page" it pulls back a touch */}
+            <AbsoluteFill style={{scale: String(1 - 0.06 * own), translate: `0 ${(1 - page) * 120}px`}}>
+              <Phone>
+                <BookingPage f={f >= K.own ? K.tapService + 20 : f} />
+                {f >= K.inbox - 6 && f < K.own + 14 ? (
+                  <AbsoluteFill style={{opacity: inbox * (1 - own)}}>
+                    <QuietInbox />
+                  </AbsoluteFill>
+                ) : null}
+              </Phone>
             </AbsoluteFill>
-            {f >= K.inbox - 6 && f < K.own + 14 ? (
-              <AbsoluteFill style={{opacity: inbox * (1 - own)}}>
-                <QuietInbox />
-              </AbsoluteFill>
-            ) : null}
           </AbsoluteFill>
         ) : null}
         {f >= K.morning - 8 && !end ? (
           <AbsoluteFill style={{opacity: morning}}>
-            <Morning f={f} />
+            <MorningRoom f={f} />
+            <AbsoluteFill style={{translate: `0 ${(1 - morning) * 80}px`}}>
+              <Phone>
+                <DiaryScreen f={f} />
+              </Phone>
+            </AbsoluteFill>
           </AbsoluteFill>
         ) : null}
         {end && f < K.night2 + 2 ? <EndCard f={f} /> : null}

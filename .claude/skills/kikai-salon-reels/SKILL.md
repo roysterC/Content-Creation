@@ -46,11 +46,12 @@ Use with `reel-production` (pipeline, mix, checks) and the `ig-*` skills (`/ig-r
 - **Voice profile:** `kikai-salon/instagram/voice.md`. Setup copies it to `~/.claude/instagram/voice.md`, where the `ig-*` skills read it.
   - The narrator is an enthusiastic British man in his 30s: warm and quick, plain UK salon words, never salesy.
 - **Narrator: ElevenLabs "Axell"** (`2mltbVQP21Fq8XgIfRQJ`, `eleven_multilingual_v2`, stability 0.35 / similarity 0.8 / style 0.6).
-  - Call it via `tools/elevenlabs_tts.py`: `say(text, wav, previous=, following=)`. It respells "Kikai" as "Kee-kai", and BIAB and DMs letter by letter.
+  - Call it via `tools/elevenlabs_tts.py`: `say(text, wav, previous=, following=)`. It respells "Kikai" as "Kee-kai", BIAB as "Bye-ab" (one word, how techs say it) and DMs letter by letter.
   - The API key is a network secret on the **Content-Creation** cloud environment, injected by the proxy. It is never in code or env vars.
   - Kokoro voices were judged too monotonous.
 - **No background music** (owner's call, Nov 2026): voice and sound effects only, with `mix.py` `MG = 0`. Keep the frame-synced effects: one ping per DM, plus ticks, pops, swishes and chimes.
 - **Format:** creator-native, not ad-looking: screen recordings, notebook pages, real hands. Polished motion graphics got an 80–90% skip rate.
+- **Phones:** every phone on screen must read instantly as a current Pro-model iPhone (owner's call, Nov 2026): deep-blue titanium rail, thin black bezel, Dynamic Island, side buttons; from the back, the square camera plateau with three lenses. Never a flat full-frame screen. No Apple logo (trademark). The reusable `Phone` and `PhoneBack` components are in `infill-11pm/src/Infill.tsx`.
 - **Script workflow (`/ig-reel`):**
   1. Write three hooks and score them with `hookscore.py`. The top hook must score at least 50.
   2. Run `beats.py --wpm 190`: the hook must be 3s or under, no beat over 4s, and the script needs a loop word.
