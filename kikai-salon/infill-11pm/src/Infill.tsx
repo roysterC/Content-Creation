@@ -37,6 +37,8 @@ let loaded = false;
 if (!loaded) {
   loaded = true;
   for (const w of ['400', '500', '600', '700', '800']) loadFont({family: 'Inter', url: staticFile(`inter-${w}.woff2`), weight: w});
+  loadFont({family: 'Bricolage', url: staticFile('bricolage.woff2'), weight: '200 800'});
+  for (const w of ['400', '500', '600', '700']) loadFont({family: 'Instrument', url: staticFile(`instrument-${w}.woff2`), weight: w});
 }
 
 /* ─────────────── the phone: a current Pro-model iPhone (deep blue titanium) ─────────────── */
@@ -147,13 +149,20 @@ const Tap: React.FC<{f: number; at: number; x: number; y: number}> = ({f, at, x,
   return <div style={{position: 'absolute', left: x - 50, top: y - 50, width: 100, height: 100, borderRadius: 50, background: `rgba(40,40,40,${0.22 * p})`, scale: String(0.7 + 0.3 * p), boxShadow: `0 0 0 ${10 * p}px rgba(40,40,40,${0.08 * p})`}} />;
 };
 
-const SERVICES = [
-  ['BIAB infill', '1h', '£30'],
-  ['BIAB new set', '1h 15m', '£35'],
-  ['Gel polish, hands', '45m', '£25'],
-  ['Acrylic infill', '1h 15m', '£32'],
-];
-const TIMES = ['9:00', '10:00', '11:30', '13:00', '14:30', '16:00'];
+/* ─────────────── the salon's booking page (matches <slug>.getkikai.com/book) ─────────────── */
+// Same look as the live page: cream background, Bricolage Grotesque condensed headings,
+// Instrument Sans text, plum accent, lavender card borders, 3 steps. Example salon and prices.
+const B = {
+  bg: '#fff4e8',
+  ink: '#16121a',
+  plum: '#9d3b5e',
+  plumBg: '#a2416a',
+  lav: '#d9cce3',
+  grey: '#6f6874',
+};
+const u = (px: number) => px * (VW / 375); // CSS px on a 375-wide phone -> our canvas
+const DISPLAY: React.CSSProperties = {fontFamily: '"Bricolage"', fontWeight: 800, fontVariationSettings: '"opsz" 96, "wdth" 75', textTransform: 'uppercase', letterSpacing: u(-0.8), lineHeight: 0.9, color: B.ink};
+const TXT = '"Instrument", system-ui, sans-serif';
 
 const Typed: React.FC<{f: number; at: number; text: string}> = ({f, at, text}) => {
   const n = Math.max(0, Math.min(text.length, Math.floor((f - at) * 1.6)));
@@ -161,103 +170,167 @@ const Typed: React.FC<{f: number; at: number; text: string}> = ({f, at, text}) =
   return (
     <span>
       {text.slice(0, n)}
-      {caret ? <span style={{color: C.salon}}>|</span> : null}
+      {caret ? <span style={{color: B.plum}}>|</span> : null}
     </span>
   );
 };
 
-// Example prices on an example booking page; labelled as such on screen.
-const BookingPage: React.FC<{f: number}> = ({f}) => {
-  const step = f < K.tapTime + 6 ? 0 : f < K.typeName ? 1 : f < K.booked ? 2 : 3;
-  const pickService = f >= K.tapService;
-  const pickTime = f >= K.tapTime;
-  const done = ip(f, [K.booked, K.booked + 10], [0, 1], OUT);
-  const card = (children: React.ReactNode, key: string) => (
-    <div key={key} style={{background: '#fff', borderRadius: 28, border: `2px solid ${C.line}`, padding: '24px 30px', fontFamily: FONT}}>{children}</div>
+const Header: React.FC<{step: number}> = ({step}) => (
+  <>
+    <div style={{position: 'absolute', top: u(52), left: u(20), right: u(20), display: 'flex', alignItems: 'center', gap: u(14), fontFamily: TXT}}>
+      <svg width={u(22)} height={u(22)} viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke={B.ink} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <span style={{fontWeight: 700, fontSize: u(17), color: B.ink, flex: 1}}>Your Nail Salon</span>
+      <span style={{fontSize: u(14), color: B.grey}}>Step {step} of 3</span>
+    </div>
+    <div style={{position: 'absolute', top: u(82), left: u(20), right: u(20), display: 'flex', gap: u(6)}}>
+      {[1, 2, 3].map((i) => (
+        <div key={i} style={{flex: 1, height: u(4), borderRadius: u(2), background: i <= step ? B.ink : B.lav}} />
+      ))}
+    </div>
+    <div style={{position: 'absolute', top: u(94), left: 0, right: 0, height: 2, background: B.ink}} />
+  </>
+);
+
+const SERVICES: [string, string, string][] = [
+  ['BIAB on natural nails, full set', '1 hr 15', '£35'],
+  ['BIAB on natural nails, infill', '1 hr', '£30'],
+  ['BIAB on natural nails, take off and new set', '1 hr 45', '£40'],
+  ['BIAB small extensions, full set', '1 hr 30', '£40'],
+];
+const SVC_TOP = 250; // CSS px
+const SVC_H = 76;
+const TIME_TOP = 330;
+const TIMES = ['9am', '9:15am', '9:30am', '9:45am', '10am', '10:15am', '10:30am', '10:45am', '11am'];
+
+const ServiceStep: React.FC<{f: number}> = ({f}) => (
+  <>
+    <Header step={1} />
+    <div style={{...DISPLAY, position: 'absolute', top: u(120), left: u(16), fontSize: u(40)}}>What are you booking?</div>
+    <div style={{position: 'absolute', top: u(162), left: u(16), right: u(16), height: u(46), borderRadius: u(23), border: `${u(1.2)}px solid ${B.ink}`, background: '#fff', display: 'flex', alignItems: 'center', gap: u(10), padding: `0 ${u(16)}px`, fontFamily: TXT, fontSize: u(16), color: '#8b8590'}}>
+      <svg width={u(18)} height={u(18)} viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#8b8590" strokeWidth={2} /><path d="M20 20l-4-4" stroke="#8b8590" strokeWidth={2} strokeLinecap="round" /></svg>
+      Search services
+    </div>
+    <div style={{position: 'absolute', top: u(SVC_TOP - 30), left: u(16), fontFamily: TXT, fontWeight: 600, fontSize: u(14), letterSpacing: u(0.5), color: '#5f5866'}}>SETS &amp; INFILLS</div>
+    {SERVICES.map(([name, dur, price], i) => {
+      const on = i === 1 && f >= K.tapService;
+      return (
+        <div key={name} style={{position: 'absolute', top: u(SVC_TOP + i * (SVC_H + 8)), left: u(16), right: u(16), height: u(SVC_H), borderRadius: u(28), border: `${u(1)}px solid ${on ? B.plum : B.lav}`, background: on ? '#fbeef3' : '#fff', display: 'flex', alignItems: 'center', padding: `0 ${u(16)}px`, fontFamily: TXT}}>
+          <div style={{flex: 1}}>
+            <div style={{fontWeight: 600, fontSize: u(16), color: B.ink, lineHeight: 1.2}}>{name}</div>
+            <div style={{fontSize: u(14), color: B.grey, marginTop: u(4)}}>{dur}</div>
+          </div>
+          <div style={{fontWeight: 700, fontSize: u(16), color: B.ink, marginRight: u(12)}}>{price}</div>
+          <svg width={u(14)} height={u(14)} viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke={B.ink} strokeWidth={2.4} strokeLinecap="round" /></svg>
+        </div>
+      );
+    })}
+    <div style={{position: 'absolute', top: u(SVC_TOP + 4 * (SVC_H + 8) + 8), left: u(16), right: u(16), fontFamily: TXT, fontSize: u(13), color: B.grey}}>Example booking page · prices are a guide</div>
+  </>
+);
+
+const TimeStep: React.FC<{f: number}> = ({f}) => {
+  const days: [string, string][] = [['Thu', '3'], ['Fri', '4'], ['Sat', '5'], ['Sun', '6']];
+  return (
+    <>
+      <Header step={2} />
+      <div style={{position: 'absolute', top: u(112), left: u(16), right: u(16), height: u(70), borderRadius: u(28), background: B.plumBg, color: '#fff', display: 'flex', alignItems: 'center', padding: `0 ${u(18)}px`, fontFamily: TXT}}>
+        <div style={{flex: 1}}>
+          <div style={{fontWeight: 600, fontSize: u(16)}}>BIAB on natural nails, infill</div>
+          <div style={{fontSize: u(14), opacity: 0.85}}>1 hr · £30</div>
+        </div>
+        <span style={{fontWeight: 600, fontSize: u(15), textDecoration: 'underline'}}>Change</span>
+      </div>
+      <div style={{...DISPLAY, position: 'absolute', top: u(196), left: u(16), fontSize: u(36)}}>When suits you?</div>
+      <div style={{position: 'absolute', top: u(240), left: u(16), right: u(16), display: 'flex', gap: u(8)}}>
+        {days.map(([d, n]) => {
+          const on = d === 'Sat';
+          return (
+            <div key={d} style={{width: u(62), height: u(74), borderRadius: u(18), border: `${u(1)}px solid ${B.ink}`, background: on ? B.ink : '#fff', color: on ? '#fff' : B.ink, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: TXT}}>
+              <span style={{fontSize: u(13)}}>{d}</span>
+              <span style={{fontWeight: 700, fontSize: u(20)}}>{n}</span>
+              <span style={{fontSize: u(11), opacity: 0.8}}>free</span>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', top: u(TIME_TOP - 6), left: u(16), fontFamily: TXT, fontSize: u(14), color: B.grey}}>Saturday · Morning</div>
+      <div style={{position: 'absolute', top: u(TIME_TOP + 16), left: u(16), right: u(16), display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: u(8)}}>
+        {TIMES.map((t) => {
+          const on = t === '10am' && f >= K.tapTime;
+          return (
+            <div key={t} style={{height: u(50), borderRadius: u(14), border: `${u(1)}px solid ${B.ink}`, background: on ? B.ink : '#fff', color: on ? '#fff' : B.ink, display: 'grid', placeItems: 'center', fontFamily: TXT, fontWeight: 600, fontSize: u(16)}}>
+              {t}
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+};
+
+const DetailsStep: React.FC<{f: number}> = ({f}) => {
+  const field = (label: string, top: number, child: React.ReactNode) => (
+    <>
+      <div style={{position: 'absolute', top: u(top), left: u(16), fontFamily: TXT, fontWeight: 500, fontSize: u(15), color: B.ink}}>{label}</div>
+      <div style={{position: 'absolute', top: u(top + 24), left: u(16), right: u(16), height: u(52), borderRadius: u(14), border: `${u(1)}px solid ${B.ink}`, background: '#fff', display: 'flex', alignItems: 'center', padding: `0 ${u(14)}px`, fontFamily: TXT, fontSize: u(17), color: B.ink}}>{child}</div>
+    </>
   );
   return (
-    <AbsoluteFill style={{background: '#faf7f8'}}>
+    <>
+      <Header step={3} />
+      <div style={{position: 'absolute', top: u(112), left: u(16), right: u(16), borderRadius: u(29), border: `${u(1)}px solid ${B.lav}`, padding: `${u(14)}px ${u(16)}px`, fontFamily: TXT, display: 'flex', flexDirection: 'column', gap: u(10)}}>
+        <div>
+          <div style={{fontSize: u(14), color: B.grey}}>When</div>
+          <div style={{fontWeight: 600, fontSize: u(16), color: B.ink}}>Saturday · 10am</div>
+        </div>
+        <div style={{height: 2, background: B.lav}} />
+        <div>
+          <div style={{fontSize: u(14), color: B.grey}}>Service</div>
+          <div style={{fontWeight: 600, fontSize: u(16), color: B.ink}}>BIAB on natural nails, infill</div>
+          <div style={{fontSize: u(13), color: B.grey}}>1 hr · £30, paid at the salon</div>
+        </div>
+      </div>
+      <div style={{...DISPLAY, position: 'absolute', top: u(300), left: u(16), fontSize: u(36)}}>Who’s it for?</div>
+      {field('Your name', 346, <Typed f={f} at={K.typeName} text="Sophie" />)}
+      {field('Mobile number', 430, <Typed f={f} at={K.typeMobile} text="07700 900123" />)}
+      <div style={{position: 'absolute', top: u(512), left: u(16), right: u(16), fontFamily: TXT, fontSize: u(13), color: B.grey}}>We’ll text your confirmation and a reminder before your visit.</div>
+      <div style={{position: 'absolute', top: u(560), left: u(16), right: u(16), height: u(54), borderRadius: 999, background: B.ink, color: B.bg, display: 'grid', placeItems: 'center', fontFamily: TXT, fontWeight: 600, fontSize: u(17)}}>Confirm booking</div>
+      <div style={{position: 'absolute', top: u(624), left: 0, right: 0, textAlign: 'center', fontFamily: TXT, fontSize: u(12), color: B.grey}}>No account needed. You’ll get a text to confirm.</div>
+    </>
+  );
+};
+
+// After "Confirm booking". Not copied from the live page (seeing it would mean making a real booking),
+// so it only says what the page promises: booked, and a text to confirm.
+const DoneStep: React.FC<{f: number}> = ({f}) => {
+  const p = ip(f, [K.booked, K.booked + 10], [0, 1], OUT);
+  return (
+    <AbsoluteFill style={{background: B.bg, alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: TXT}}>
+      <div style={{opacity: p, scale: String(0.85 + 0.15 * p), marginTop: -u(60)}}>
+        <div style={{width: u(96), height: u(96), borderRadius: u(48), background: B.plumBg, display: 'grid', placeItems: 'center', margin: '0 auto'}}>
+          <svg width={u(48)} height={u(48)} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </div>
+        <div style={{...DISPLAY, fontSize: u(48), marginTop: u(18)}}>You’re booked</div>
+        <div style={{fontWeight: 600, fontSize: u(17), color: B.ink, marginTop: u(12)}}>Saturday · 10am</div>
+        <div style={{fontSize: u(15), color: B.grey, marginTop: u(4)}}>BIAB on natural nails, infill</div>
+        <div style={{fontSize: u(13), color: B.grey, marginTop: u(16)}}>You’ll get a text to confirm.</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const BookingPage: React.FC<{f: number}> = ({f}) => {
+  const step = f < K.tapService + 12 ? 0 : f < K.tapTime + 12 ? 1 : f < K.booked ? 2 : 3;
+  return (
+    <AbsoluteFill style={{background: B.bg}}>
+      {step === 0 ? <ServiceStep f={f} /> : null}
+      {step === 1 ? <TimeStep f={f} /> : null}
+      {step === 2 ? <DetailsStep f={f} /> : null}
+      {step === 3 ? <DoneStep f={f} /> : null}
       <StatusBar time="23:04" />
-      {/* the salon's page, in its own name and colour */}
-      <div style={{position: 'absolute', top: 120, left: 40, right: 40, height: 64, borderRadius: 32, background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontSize: 26, color: '#555'}}>
-        🔒 yournailsalon.getkikai.com
-      </div>
-      <div style={{position: 'absolute', top: 210, left: 0, right: 0, height: 210, background: C.salon, color: '#fff', fontFamily: FONT, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingLeft: 60}}>
-        <div style={{fontWeight: 800, fontSize: 52}}>Your Nail Salon</div>
-        <div style={{fontWeight: 500, fontSize: 28, opacity: 0.9}}>Book online · Example booking page</div>
-      </div>
-      <div style={{position: 'absolute', top: 450, left: 48, right: 48, display: 'flex', flexDirection: 'column', gap: 18}}>
-        {step === 0
-          ? SERVICES.map(([name, dur, price], i) =>
-              card(
-                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                  <div>
-                    <div style={{fontWeight: 700, fontSize: 36, color: C.ink}}>{name}</div>
-                    <div style={{fontSize: 26, color: C.grey}}>{dur}</div>
-                  </div>
-                  <div style={{fontWeight: 700, fontSize: 32, color: i === 0 && pickService ? '#fff' : C.salon, background: i === 0 && pickService ? C.salon : C.salonPale, padding: '10px 22px', borderRadius: 999}}>
-                    {i === 0 && pickService ? '✓ ' : ''}
-                    {price}
-                  </div>
-                </div>,
-                name,
-              ),
-            )
-          : null}
-        {step === 1 ? (
-          <>
-            {card(<div style={{fontWeight: 700, fontSize: 34, color: C.ink}}>BIAB infill · Saturday</div>, 'h')}
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16}}>
-              {TIMES.map((t) => {
-                const on = t === '10:00' && pickTime;
-                return (
-                  <div key={t} style={{height: 110, borderRadius: 24, display: 'grid', placeItems: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 36, background: on ? C.salon : '#fff', color: on ? '#fff' : C.ink, border: `2px solid ${on ? C.salon : C.line}`}}>
-                    {t}
-                  </div>
-                );
-              })}
-            </div>
-          </>
-        ) : null}
-        {step >= 2 ? (
-          <>
-            {card(<div style={{fontWeight: 700, fontSize: 34, color: C.ink}}>BIAB infill · Sat 10:00</div>, 'h2')}
-            {card(
-              <div>
-                <div style={{fontSize: 24, color: C.grey}}>Name</div>
-                <div style={{fontSize: 38, fontWeight: 600, color: C.ink, minHeight: 46}}>
-                  <Typed f={f} at={K.typeName} text="Sophie" />
-                </div>
-              </div>,
-              'n',
-            )}
-            {card(
-              <div>
-                <div style={{fontSize: 24, color: C.grey}}>Mobile</div>
-                <div style={{fontSize: 38, fontWeight: 600, color: C.ink, minHeight: 46, fontVariantNumeric: 'tabular-nums'}}>
-                  <Typed f={f} at={K.typeMobile} text="07700 900123" />
-                </div>
-              </div>,
-              'm',
-            )}
-            <div style={{height: 110, borderRadius: 999, background: C.salon, color: '#fff', display: 'grid', placeItems: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 40}}>Book</div>
-          </>
-        ) : null}
-      </div>
-      {/* Booked ✓ */}
-      {step === 3 ? (
-        <AbsoluteFill style={{background: `rgba(250,247,248,${0.92 * done})`, alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{opacity: done, scale: String(0.85 + 0.15 * done), textAlign: 'center', fontFamily: FONT, color: C.ink, marginTop: -160}}>
-            <div style={{width: 200, height: 200, borderRadius: 100, background: C.salon, color: '#fff', display: 'grid', placeItems: 'center', fontSize: 120, fontWeight: 800, margin: '0 auto'}}>✓</div>
-            <div style={{fontWeight: 800, fontSize: 64, marginTop: 30}}>Booked</div>
-            <div style={{fontSize: 34, color: C.grey, marginTop: 8}}>Sat 10:00 · BIAB infill</div>
-          </div>
-        </AbsoluteFill>
-      ) : null}
-      <Tap f={f} at={K.tapService} x={VW - 150} y={515} />
-      <Tap f={f} at={K.tapTime} x={VW / 2} y={625} />
-      <Tap f={f} at={K.booked - 4} x={VW / 2} y={960} />
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 150, textAlign: 'center', fontFamily: FONT, fontSize: 28, color: C.grey}}>No app or account needed · pay at the salon</div>
+      <Tap f={f} at={K.tapService} x={VW - u(60)} y={u(SVC_TOP + SVC_H + 8 + SVC_H / 2)} />
+      <Tap f={f} at={K.tapTime} x={VW / 2} y={u(TIME_TOP + 16 + 58 + 25)} />
+      <Tap f={f} at={K.booked - 4} x={VW / 2} y={u(587)} />
     </AbsoluteFill>
   );
 };
@@ -337,7 +410,7 @@ const CtaTag: React.FC<{f: number}> = ({f}) => {
   if (f < a || f >= K.end) return null;
   const o = ip(f, [a, a + 8, K.end - 6, K.end], [0, 1, 1, 0]);
   return (
-    <div style={{position: 'absolute', top: 1348, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: o}}>
+    <div style={{position: 'absolute', top: 1374, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: o}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '14px 30px', borderRadius: 999, background: C.sageInk, color: '#fff', fontFamily: FONT, fontWeight: 600, fontSize: 32, boxShadow: '0 12px 28px rgba(0,0,0,0.28)'}}>
         Comment <b style={{color: C.bronze}}>“FREE”</b> · 14 days free
       </div>
@@ -390,7 +463,7 @@ export const Infill: React.FC = () => {
             {/* the phone in hand at 11pm; during "your own page" it pulls back a touch */}
             <AbsoluteFill style={{scale: String(1 - 0.06 * own), translate: `0 ${(1 - page) * 120}px`}}>
               <Phone>
-                <BookingPage f={f >= K.own ? K.tapService + 20 : f} />
+                <BookingPage f={f >= K.own ? K.tapService - 30 : f} />
                 {f >= K.inbox - 6 && f < K.own + 14 ? (
                   <AbsoluteFill style={{opacity: inbox * (1 - own)}}>
                     <QuietInbox />
@@ -430,7 +503,7 @@ export const Infill: React.FC = () => {
         BIAB infill
       </Card>
       <Card f={f} at={K.tapTime} until={K.typeName}>
-        Sat 10:00
+        Sat 10am
       </Card>
       <Card f={f} at={K.booked} until={K.inbox}>
         Booked ✓
