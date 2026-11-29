@@ -40,7 +40,9 @@ source tools/env.sh   # exports REPO, CHROME (headless shell path), RENDER_CONCU
 9. **Check the final file** (not the draft): grab frames with ffmpeg at each beat plus **frame 0**, then run the checks in section 5. Only then send it.
 10. Deliver: the video, the cover PNG, and captions for Instagram and TikTok.
 
-## 3. Voice (Kokoro, local, offline)
+## 3. Voice
+- **Kikai account: ElevenLabs Axell** via `tools/elevenlabs_tts.py` (`say(text, wav, previous=, following=)` → returns seconds). Needs the Content-Creation cloud environment, where the proxy adds the API key for api.elevenlabs.io. Kikai reels have **no music** (`MG = 0` in `mix.py`).
+- **Tech explainers: Kokoro** (local, offline), below.
 - Voices used: `af_heart` (expressive American female) and `am_michael` (American male). Other options: `am_puck`, `am_fenrir`, `am_adam`, `am_onyx`, `af_bella`, `af_nicole`, … (see `tools/tts/node_modules/kokoro-js/voices/`).
 - Language `en-us`. Speed 1.05–1.14 (faster for dense lines).
 - Initialisms written with dots (P.O.V., I.P., A.P.I., T.T.L., L.R.U., C.D.N.) phonemize with stops. Map them in `FIXES`, e.g. `'pˈiː.ˈoʊ.vˈiː.:': 'pˌiːoʊvˈiː:'`, `'ˈaɪ.pˈiː.': 'ˌaɪpˈiː'`, `'ˈeɪ.pˈiː.ˈaɪ.': 'ˌeɪpiːˈaɪ'`, `'tˈiː.tˈiː.ˈɛl.': 'tˌiːtiːˈɛl'`, `'ˈɛl.ˈɑːɹ.jˈuː.': 'ˌɛlɑːɹjˈuː'`, `'sˈiː.dˈiː.ˈɛn.': 'sˌiːdiːˈɛn'`.

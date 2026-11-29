@@ -5,7 +5,7 @@ Short-form vertical video (Instagram Reels / TikTok) for **two separate accounts
 | Account | Folder | Skill |
 |---|---|---|
 | **Tech explainer page** ("expert in under 1 minute", POV hooks) | `tech-explainers/` | `tech-explainer-reels` |
-| **Kikai**, the AI receptionist for UK hair salons | `kikai-salon/` | `kikai-salon-reels` |
+| **Kikai**, the commission-free front desk for UK nail salons (Comment FREE, ElevenLabs Axell voice, no music) | `kikai-salon/` | `kikai-salon-reels` |
 | Shared pipeline: setup, voice, render, checks | `tools/` | `reel-production` |
 
 ## Start of every session

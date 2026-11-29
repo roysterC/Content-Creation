@@ -1,0 +1,115 @@
+{
+ "fps": 30,
+ "vo": {
+  "v1": 4,
+  "v2": 96,
+  "v3": 214,
+  "v4": 366,
+  "v5": 447
+ },
+ "cue": {
+  "pile": [
+   -81,
+   -72,
+   -63,
+   -54,
+   -45,
+   -36,
+   -27,
+   -18,
+   -9,
+   4,
+   13,
+   22,
+   31,
+   40,
+   49,
+   58,
+   67,
+   76,
+   85,
+   94,
+   103,
+   112,
+   121,
+   130,
+   139,
+   148,
+   157,
+   166,
+   175,
+   184,
+   193
+  ],
+  "switch": 206,
+  "thread": [
+   [
+    206,
+    "in",
+    "photo"
+   ],
+   [
+    206,
+    "in",
+    "how much for these? 😍"
+   ],
+   [
+    222,
+    "out",
+    "Thanks for the pic! BIAB is from £30 and the tech prices the art from your photo. Short or long?"
+   ],
+   [
+    246,
+    "in",
+    "short pls!"
+   ],
+   [
+    262,
+    "out",
+    "Thursday 3pm or Friday 11am?"
+   ],
+   [
+    278,
+    "in",
+    "thursday 🙌"
+   ],
+   [
+    294,
+    "out",
+    "Lovely! What's your mobile for the booking?"
+   ],
+   [
+    310,
+    "in",
+    "07700 900123"
+   ],
+   [
+    326,
+    "out",
+    "Thursday 3pm with Lan: short BIAB + nail art. Shall I book it?"
+   ],
+   [
+    341,
+    "in",
+    "yes!"
+   ],
+   [
+    356,
+    "out",
+    "Booked ✓ See you Thursday!"
+   ]
+  ],
+  "drop": 356,
+  "grid0": -4,
+  "card": 370,
+  "end": 439
+ },
+ "total": 603,
+ "voLen": {
+  "v1": 86,
+  "v2": 104,
+  "v3": 116,
+  "v4": 67,
+  "v5": 116
+ }
+}
