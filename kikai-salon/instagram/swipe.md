@@ -2826,3 +2826,50 @@ The "hook" is the first text card on screen, or the first caption line when the 
 - **Avoid:** discount or Black Friday-style promos, unboxings, generic "POV: business owner" lines, and naming booking apps (Kirsty's Black Friday promo is for a competitor).
 
 **Classifier gap:** the two winning shapes, the named-person skit and the quoted line, aren't in `ig-reel/hooks.json`, which is why the script marked them unclassified.
+
+---
+
+## From Instagram: booking platforms (Nov 2026)
+
+**Sample:** 60 reels read across 5 booking-software accounts, 12 each; 59 ranked (one pinned reel left out). Baseline is each account's median over the same 12 reels. Raw rows are in `captured-ig-booking.tsv`. Competitors are named here for research only. `voice.md` rules stand: never name them in Kikai content.
+
+| account | who they talk to | followers | median |
+|---|---|---|---|
+| @weehaofficial | AU salons, free software, keyword CTA | 2.4k | 835 |
+| @booksyuk | UK barbers and salons, marketplace | 15.9k | 4,665 |
+| @treatwellbusiness_uk | UK salons, marketplace | 14.4k | 3,032 |
+| @phorestsalonsoftware | salons, spas and clinics, subscription | 22.2k | 1,155 |
+| @bookinbeautiful | UK beauty pros, "not a marketplace, never commission" | 5.6k | 704 |
+
+Fresha (87.5k) hides view counts on its reels, so it is format notes only: street stunts with a sign ("LASHES ON US", "MANICURE ON US"), "Agree or Disagree" and "Blind Ranking" interviews with a hairdresser. That's consumer entertainment, not selling to owners.
+
+### What is over-indexing (hand-coded: hooks.json named 9 of 59)
+
+1. **Skits beat pitches. Skits: 6 in the top third vs 0 in the bottom, across 4 of 5 accounts.** The clearest case is the same message delivered two ways. Weeha's plain "STILL GETTING NO SHOWS?" did 0.8x. Phorest's skit "POV: your deposit getting its hair done because you didn't show up", with someone at the backwash, did **17.6x**. Others: Book in Beautiful "Scammers: 'Give us 10k or we'll leak your entire client roll!'" (2.2x), Weeha's co-founder and "disgusted filter" office skits (3.0x, 1.5x), Booksy's prank collab (84x).
+2. **Real owners telling their own story: 5 in the top third vs 1 in the bottom.** Demi, a salon co-owner in Clapham, on cancellation policies (7.2x); Beauty & Lash Co (11.3x); a Manchester salon owner (2.5x). The one that failed was a barber reading out praise ("totally transformed my business", 0.3x). A story beats a testimonial.
+3. **Feature and offer pitches sink: 0 in the top third vs 9 in the bottom.** "MORE STAFF DOESN'T MEAN MORE FEES" 0.5x, "START TRACKING CLIENT PROGRESS" 0.55x, "3 WAYS TO SCALE YOUR BUSINESS USING [APP]" 0.4x, "Your booking system should be working harder than you are" 0.6x, a Black Friday offer 0.07x. This holds even when the pain is real: the problem isn't the pain point, it's saying it straight.
+4. **One bold claim did work, with a keyword:** Weeha's "THE END OF BOOKING SOFTWARE" (16.2x) got 94 comments, almost all the keyword "WEEHA" from salon accounts. Weeha's five other keyword reels sat at 0.5 to 0.9x. A keyword ask only pulls when the hook does.
+
+**Hook scorer:** it rates these the wrong way round (median 37 top vs 49 bottom), because pitch lines score well and do badly. Hook length is the same at both ends (8 words). Ignore the score for this kind of content.
+
+### What salon owners actually complain about (captions and comments)
+
+Brand comment sections are almost all praise and keywords, so these come from the few owner voices found. Treat them as leads, not counts:
+- **Paying a fee on new clients they found themselves.** A UK salon owner commenting on a no-commission rival's post: "fed up of this fee". The same post does the maths on a 20% new-client fee on a £40 set.
+- **Unexpected fees, disputes over who a client "belongs" to, buggy systems.** A US nail-salon owner's reel about choosing booking software.
+- **Per-staff pricing** that rises as the team grows (Weeha's whole pitch).
+- **The system breaking at 9am with a client already in the chair**, and nobody on support (Book in Beautiful's best ordinary reel, 4.4x).
+- **No-shows and late cancellations**: deposits and card-on-file are pitched by Phorest, Weeha and Book in Beautiful.
+
+### What this means for Kikai's positioning
+
+- **"No commission, your own page, your clients stay yours" is already taken in the UK.** Book in Beautiful says it almost word for word. Keep it as a fact Kikai can state, but it isn't what makes Kikai different.
+- **What none of the five say:** the problem of hands busy mid-set, nails-only, the price DMs answered for you, £9 with the owner included, and a staff app in Vietnamese. Lead with the front desk, then mention no commission as a bonus.
+- **Format:** skits and real owner stories, never feature lists. This matches the nail-salon findings above, where named-moment skits won. Three corpora now point the same way.
+
+### Kikai versions (voice.md; CTA Comment FREE; AI add-ons never implied in £9)
+
+- **Skit in the shape of the deposit POV:** on screen "POV: your infill client booking herself in at 11pm while you're asleep". The visual is a phone lighting up on the nail desk in an empty, dark salon, with the booking landing in the diary. VO: "She books on your page, in your salon's name. You find it in the diary in the morning. Sorted."
+- **Fee skit, no names:** on screen "Me paying a fee on a new client... who found me on my own Instagram". A tech looks at her phone, then at the camera. VO: "Your Instagram. Your client. Your money. On Kikai they book on your own page, and there's no commission. Comment FREE."
+- **Bold claim plus keyword:** on screen "Nail techs: stop answering price DMs mid-set." VO: "Your hands are on a full set. Let the front desk answer. Comment FREE and have a look." This is the only shape where a keyword ask pulled.
+- **Owner story:** the strongest proven format, but it needs a real Kikai salon that agrees in writing. Don't fake it. Make it the first post once a salon says yes.
