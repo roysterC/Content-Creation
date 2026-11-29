@@ -2763,3 +2763,66 @@
 - New shape not in hooks.json: the client-story hook ("She had it coming", "my client cheated on me but came back!").
 - Caveat: titles, not spoken hooks (YouTube bot check blocked captions); US-heavy; tech/consumer audience, not owners.
 - Kikai versions: #16 "Why are you still pricing every nail design by DM?! 20 a day, mid-set." (75.7) · client story "She's 6 weeks overdue for her infill. She hasn't left you. She just forgot." (54.3) · #17 "Booking a BIAB infill: 14 DMs vs 4 taps on your own page."
+
+---
+
+## From Instagram (Nov 2026, UK accounts, read in the browser)
+
+**Sample:** 119 reels read across 10 UK accounts, about 12 each. 104 are ranked: 11 pinned reels and 4 posted in the last two days are left out of the ranking. Baseline is each account's median over the same 12 reels. Raw rows, with notes for pinned, fresh and political reels, are in `captured-ig.tsv`.
+
+| group | account | followers | median |
+|---|---|---|---|
+| direct | @kknailsandbeauty (London salon) | 43.3k | 4,250 |
+| direct | @gracehq_ (Birmingham salon owner + academy) | 323 | 1,361 |
+| direct | @bylab.uk (Birmingham nail tech) | 1.8k | 1,850 |
+| direct | @bylucyellenx (Stratford nail tech) | 1.4k | 1,296 |
+| adjacent | @callofbeauty_uk (Telford brow/SPMU studio, now closed) | 10.3k | 9,523 |
+| adjacent | @katmartyn_ (skin & beauty business coach) | 9.6k | 947 |
+| adjacent | @liftedbeauty_uk (Warrington lash/brow + coaching) | 2.3k | 714 |
+| adjacent | @jo_moulton (salon owner, business and tax) | 3.2k | 12,200 |
+| big | @the_gelbottle_inc | 861k | 62,450 |
+| big | @kirstymeakin | 250k | 6,074 |
+
+The "hook" is the first text card on screen, or the first caption line when the reel opens with no text. Audio was not transcribed, so spoken-only hooks are missing.
+
+### Outliers (above 3x)
+
+| x | account | views | hook |
+|---|---|---|---|
+| 184.9 | @bylab.uk | 342,000 | collab with a health brand, off-niche. Treat as noise |
+| 6.9 | @katmartyn_ | 6,532 | "It's becoming increasingly difficult for a two-income household to make ends meet" (a quote, then her answer) |
+| 6.7 | @gracehq_ | 9,085 | "Are you ready" typed on screen (course launch) |
+| 6.1 | @liftedbeauty_uk | 4,386 | "My client trying to persuade me I can fit them in last minute when I'm already working 12 hour days back to back" |
+| 6.1 | @gracehq_ | 8,307 | "From the practice hand to real hands." |
+| 5.7 | @kirstymeakin | 34,700 | "When Fay forgets to book her Christmas nails" |
+| 5.7 | @bylucyellenx | 7,382 | "When you're on lunch break with that one sentimental colleague" |
+| 5.6 | @bylucyellenx | 7,244 | "Proof you can be slightly unhinged and still do something good!" |
+| 4.5 | @kirstymeakin | 27,000 | "Brand New CORE ACRYLIC" |
+| 4.2 | @katmartyn_ | 3,933 | "POV you host a girls Christmas party on the busiest sales weekend of the year, whilst having a menty B" |
+| 3.3 | @liftedbeauty_uk | 2,379 | "Checking those hairs are processed" |
+| 3.2 | @liftedbeauty_uk | 2,288 | "when people say 'listen to your body' but I'm a fidget and my lash/brow tech has already asked me to stop moving 3 times" |
+| 3.1 | @the_gelbottle_inc | 193,000 | "Magnetic magic meets liquid drops" |
+
+**Pinned reels:** the accounts picked these as their own hits, so they are not ranked, but they show the same patterns. @callofbeauty_uk "iPHONE CAMERA SETTINGS for content creation" 660k (69x) and "Things you didn't know you need for your brow studio" 295k (31x). @jo_moulton "I did some calculations yesterday on the amount of tax my salon paid in" 318k (26x).
+
+### What is over-indexing (hand-coded: hooks.json named 10 of 104)
+
+1. **Relatable salon-life skits with a named person or moment: 9 in the top third vs 5 in the bottom, across 5 accounts.** On-screen text sits over a face mid-reaction ("When Fay forgets to book...", "My client trying to persuade me I can fit them in...", "I opened up my own business so no one could tell me 'you have 30 mins to eat'. Now I don't eat."). The flops in the same shape are generic: "POV: it's your day off but you're a business owner" (0.4x), "THE PANIC WHEN YOU REALISE YOU FORGOT TO TAKE BEFORE PICS" (0.4x). Specific beats general. This matches the YouTube result above (client-story hooks 14 vs 4), so it now holds in two corpora.
+2. **Someone else's words on screen, then an answer: 2 in the top third, 0 in the bottom.** Kat's quoted line (6.9x) and Jo's comment-reply reel (pinned, 26.5k). Too few to call it a finding; it's worth testing.
+3. **Owner money maths:** Jo's "calculations on the tax my salon paid" is the biggest reel on any adjacent account (318k). Kat's money lines land; her mindset lines don't ("staring at an empty diary?" 0.5x, "Mapping out my 2027 gameplan" 0.5x).
+
+**Neutral:** process and finished-nail clips (about 6 top vs 7 bottom), "work with me / 3 client day" vlogs (mostly 0.9 to 1.5x). This is every account's normal day.
+**Under-indexing:** discount and Black Friday promos (Kirsty "GOLDEN TICKET ALERT" 0.4x, "WARNING: Your bank account..." 0.4x), unboxings (0.4 to 0.7x), and course or DM-screenshot sales posts (0.4x).
+
+**Structure:** hook length is the same at both ends (median 8 words), and hookscore.py does not tell them apart (median 37 top and bottom). In the winners, the first frame shows a person reacting, with text over it. In the losers, it's a product or a still shot.
+
+**Confidence:** 104 ranked reels across 10 accounts support pattern 1 as a working rule. Patterns 2 and 3 are leads, not findings. Caveats: the accounts came from Instagram search, not your Saved collection; the median comes from only 12 reels; audio was not read; jo_moulton's best reels are political (VAT campaign), and Kikai doesn't post about politics, so only the money-maths shape transfers.
+
+### Kikai versions (voice.md; CTA is Comment FREE)
+
+- **Named-moment skit:** on screen "When Jade DMs 'how much for these?' and you're mid full set", over a tech's face looking at a buzzing phone with gel on her brush. VO: "Right. Hands full, phone going, Jade wants a price. Let Kikai answer her. You stay on the nails."
+- **Quoted line, then the answer:** on screen, a client's message, "Have you got anything Saturday? x", stamped 11:47pm. VO: "Sent at quarter to midnight. You saw it at seven. With your own booking page she books Saturday herself, under your salon's name, no commission."
+- **Owner maths, done by the viewer (no invented numbers):** on screen "Do this maths with me". VO: "Count the price DMs you answer today. Times two minutes each. That's an unpaid shift, every week. Put your menu and prices on your own page and let them book."
+- **Avoid:** discount or Black Friday-style promos, unboxings, generic "POV: business owner" lines, and naming booking apps (Kirsty's Black Friday promo is for a competitor).
+
+**Classifier gap:** the two winning shapes, the named-person skit and the quoted line, aren't in `ig-reel/hooks.json`, which is why the script marked them unclassified.
