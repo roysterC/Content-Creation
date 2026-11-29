@@ -71,6 +71,9 @@ Use with `reel-production` (pipeline, mix, checks) and the `ig-*` skills (`/ig-r
     5. End card.
   - The example photos are the Unsplash-licensed ones from `call-assistant`.
   - Axell voice, no music. `plan.py` derives the thread and pile timings from the voice clips. `./storyboard.sh [frames]` renders a stills sheet.
+- `infill-11pm/` (**campaign post 2**, nail era): a faceless ~20s skit.
+  - Beats: 11pm, the phone face down on the bedside table lights up → the client books herself on the salon's own booking page (BIAB infill, Sat 10:00, name, mobile, Booked ✓) → "No DM", a quiet inbox → "your page, no commission" → 7am, already in the diary → end card → back to night (loop on "11pm").
+  - Base-plan features only. Draft built with a stand-in voice; Axell still to be voiced in the cloud environment (see its README).
 - *Lost in a workspace reset* (never committed; the MP4s were delivered):
   - `receipt/`: missed-call receipt, with A/B/C hook variants
   - `satisfying/`: "Oddly Satisfying Diary"

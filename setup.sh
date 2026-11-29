@@ -13,7 +13,7 @@ if [ ! -s tools/tts/model/kokoro-q8.onnx ]; then
   cat tools/tts/node_modules/kokoro-q8-shards/kokoro-q8.part{0..5}.bin > tools/tts/model/kokoro-q8.onnx
 fi
 echo "== shared film grain -> projects that use it"
-for d in kikai-salon/hands-full kikai-salon/hook-storyboards kikai-salon/free-consult kikai-salon/nails-dms; do cp --update=none kikai-salon/_shared/grain/grain*.png "$d/public/"; done
+for d in kikai-salon/hands-full kikai-salon/hook-storyboards kikai-salon/free-consult kikai-salon/nails-dms kikai-salon/infill-11pm; do cp --update=none kikai-salon/_shared/grain/grain*.png "$d/public/"; done
 echo "== Instagram voice profile -> where the ig-* skills read it"
 mkdir -p ~/.claude/instagram && cp kikai-salon/instagram/voice.md ~/.claude/instagram/voice.md
 cp kikai-salon/instagram/swipe.md ~/.claude/instagram/swipe.md 2>/dev/null || true

@@ -2,7 +2,13 @@
 
 A faceless skit about a nail-salon moment, the format the research found works best. The research is in `../instagram/swipe.md`: named-moment skits beat pitches on nail accounts, on YouTube Shorts and on booking-platform accounts. It's the first reel written after the page audit (`../instagram/page-audit-2026-11.md`), to start replacing the hair-era grid.
 
-**Status:** script only. No visuals, voice or render yet. The next step is the draft: storyboard stills plus a 0.4× video with sound, before the full render.
+**Status (29 Nov):** the draft is built: storyboard stills plus a 0.4× video with sound (21.7s, -14.3 LUFS, no static holds). The draft voice is a **stand-in** (Windows "Hazel", sped up 1.35× to Axell's pace) because the ElevenLabs key only works in the Content-Creation cloud environment. To finish:
+
+1. In the cloud environment, run `python3 -I vo.py`. It writes Axell to `public/vo/` and real lengths to `src/vo-timing.json`.
+2. Run `python3 -I plan.py`, then `python3 -I mix.py` (it picks up `public/vo` automatically).
+3. Rebuild the storyboard and draft, then do the full render on "go": `tools/render.sh kikai-salon/infill-11pm Infill out/infill-audio.wav out/infill-11pm.mp4`.
+
+Local rendering on Windows also works: `npx remotion ... --browser-executable` pointed at Chrome, ffmpeg from `imageio-ffmpeg`, and the Windows rspack and compositor binaries installed with `--no-save`.
 
 ## Hooks (hookscore.py)
 
