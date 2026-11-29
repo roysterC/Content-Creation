@@ -290,12 +290,12 @@ const DetailsStep: React.FC<{f: number}> = ({f}) => {
           <div style={{fontSize: u(13), color: B.grey}}>1 hr · £30, paid at the salon</div>
         </div>
       </div>
-      <div style={{...DISPLAY, position: 'absolute', top: u(300), left: u(16), fontSize: u(36)}}>Who’s it for?</div>
-      {field('Your name', 346, <Typed f={f} at={K.typeName} text="Sophie" />)}
-      {field('Mobile number', 430, <Typed f={f} at={K.typeMobile} text="07700 900123" />)}
-      <div style={{position: 'absolute', top: u(512), left: u(16), right: u(16), fontFamily: TXT, fontSize: u(13), color: B.grey}}>We’ll text your confirmation and a reminder before your visit.</div>
-      <div style={{position: 'absolute', top: u(560), left: u(16), right: u(16), height: u(54), borderRadius: 999, background: B.ink, color: B.bg, display: 'grid', placeItems: 'center', fontFamily: TXT, fontWeight: 600, fontSize: u(17)}}>Confirm booking</div>
-      <div style={{position: 'absolute', top: u(624), left: 0, right: 0, textAlign: 'center', fontFamily: TXT, fontSize: u(12), color: B.grey}}>No account needed. You’ll get a text to confirm.</div>
+      <div style={{...DISPLAY, position: 'absolute', top: u(268), left: u(16), fontSize: u(36)}}>Who’s it for?</div>
+      {field('Your name', 310, <Typed f={f} at={K.typeName} text="Sophie" />)}
+      {field('Mobile number', 390, <Typed f={f} at={K.typeMobile} text="07700 900123" />)}
+      {/* the page's "We'll text your confirmation" line is left out here: the footnote says the same, and it keeps the button above the caption band */}
+      <div style={{position: 'absolute', top: u(466), left: u(16), right: u(16), height: u(54), borderRadius: 999, background: B.ink, color: B.bg, display: 'grid', placeItems: 'center', fontFamily: TXT, fontWeight: 600, fontSize: u(17)}}>Confirm booking</div>
+      <div style={{position: 'absolute', top: u(528), left: 0, right: 0, textAlign: 'center', fontFamily: TXT, fontSize: u(12), color: B.grey}}>No account needed. You’ll get a text to confirm.</div>
     </>
   );
 };
@@ -330,7 +330,7 @@ const BookingPage: React.FC<{f: number}> = ({f}) => {
       <StatusBar time="23:04" />
       <Tap f={f} at={K.tapService} x={VW - u(60)} y={u(SVC_TOP + SVC_H + 8 + SVC_H / 2)} />
       <Tap f={f} at={K.tapTime} x={VW / 2} y={u(TIME_TOP + 16 + 58 + 25)} />
-      <Tap f={f} at={K.booked - 4} x={VW / 2} y={u(587)} />
+      <Tap f={f} at={K.booked - 4} x={VW / 2} y={u(493)} />
     </AbsoluteFill>
   );
 };
@@ -461,7 +461,7 @@ export const Infill: React.FC = () => {
           <AbsoluteFill style={{opacity: page}}>
             <NightRoom f={f} />
             {/* the phone in hand at 11pm; during "your own page" it pulls back a touch */}
-            <AbsoluteFill style={{scale: String(1 - 0.06 * own), translate: `0 ${(1 - page) * 120}px`}}>
+            <AbsoluteFill style={{scale: String(1 - 0.06 * own + Math.max(0, f - K.own) * 0.0006), translate: `0 ${(1 - page) * 120}px`}}>
               <Phone>
                 <BookingPage f={f >= K.own ? K.tapService - 30 : f} />
                 {f >= K.inbox - 6 && f < K.own + 14 ? (
@@ -527,3 +527,19 @@ export const Infill: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ─────────────── cover (profile grid shows the middle 3:4 band, y 240-1680) ─────────────── */
+export const Cover: React.FC = () => (
+  <AbsoluteFill style={{background: '#000'}}>
+    <Night f={0} glowAt={0} />
+    <div style={{position: 'absolute', top: 1090, left: 70, right: 70, display: 'flex', justifyContent: 'center'}}>
+      <div style={{background: '#fff', color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 104, lineHeight: 1.08, letterSpacing: -2, textAlign: 'center', padding: '30px 44px', borderRadius: 30, boxShadow: '0 20px 60px rgba(0,0,0,0.45)'}}>
+        11pm.
+        <br />
+        Infill booked.
+        <br />
+        No DM.
+      </div>
+    </div>
+  </AbsoluteFill>
+);

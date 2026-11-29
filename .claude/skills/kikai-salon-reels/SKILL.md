@@ -115,6 +115,8 @@ Use with `reel-production` (pipeline, mix, checks) and the `ig-*` skills (`/ig-r
 
 **Nail DMs (post 1):** not yet posted.
 
+**Infill at 11pm (post 2):** final rendered 29 Nov 2026 (23.5s, -15.1 LUFS, Axell voice, iPhone frames, live booking-page design). Not yet posted. Cover: `Cover` composition, title kept below the camera block.
+
 Add new results here after each post: views, skip rate, average watch, audience gender and age, where the retention graph drops, and FREE comments.
 
 ## Caption template (Instagram; lint with `/ig-caption`, humanize with `/ig-human`)

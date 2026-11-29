@@ -2,7 +2,7 @@
 
 A faceless skit about a nail-salon moment, the format the research found works best. The research is in `../instagram/swipe.md`: named-moment skits beat pitches on nail accounts, on YouTube Shorts and on booking-platform accounts. It's the first reel written after the page audit (`../instagram/page-audit-2026-11.md`), to start replacing the hair-era grid.
 
-**Status (29 Nov):** Axell voiced (8 lines, 21.5s of speech; reel 23.6s). Draft re-rendered at 0.4× with his voice: -14.4 LUFS, no static holds, voice 12.6 dB or more above the effects on every line. Awaiting "go" for the full render. Voice on a local machine: put the ElevenLabs `sk_` key in `~/.elevenlabs_key` (never in the repo); in the cloud the proxy adds it.
+**Status (29 Nov):** Axell voiced (8 lines, 21.5s of speech; reel 23.6s). Draft re-rendered at 0.4× with his voice: -14.4 LUFS, no static holds, voice 12.6 dB or more above the effects on every line. Final rendered 29 Nov (`out/infill-11pm.mp4` + `out/infill-11pm-cover.png`, regenerate with the steps below). Voice on a local machine: put the ElevenLabs `sk_` key in `~/.elevenlabs_key` (never in the repo); in the cloud the proxy adds it.
 
 1. In the cloud environment, run `python3 -I vo.py`. It writes Axell to `public/vo/` and real lengths to `src/vo-timing.json`.
 2. Run `python3 -I plan.py`, then `python3 -I mix.py` (it picks up `public/vo` automatically).
